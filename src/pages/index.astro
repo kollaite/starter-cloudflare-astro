@@ -1,0 +1,37 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ApiCheck from "../components/ApiCheck";
+
+// This page is prerendered at build time and served as a static asset.
+const steps = [
+  { file: "src/pages/index.astro", text: "Edit this page. Every file in src/pages/ is a route." },
+  { file: "src/pages/api/hello.ts", text: "Add API endpoints next to it. They run on Cloudflare Workers." },
+  { file: "cloudflare.config.ts", text: "Add variables and bindings (D1, KV, R2) here." },
+];
+---
+
+<Layout title="Astro on Cloudflare">
+  <main class="mx-auto max-w-2xl px-6 py-20">
+    <p class="text-sm font-medium text-orange-700">Astro · Cloudflare Workers</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight">It works.</h1>
+    <p class="mt-4 text-lg text-slate-600">
+      Pages are static and fast. APIs run on Workers. Push to the default branch and it deploys.
+    </p>
+
+    <div class="mt-10">
+      <ApiCheck client:load />
+    </div>
+
+    <h2 class="mt-12 font-semibold">Start here</h2>
+    <ul class="mt-4 space-y-3">
+      {
+        steps.map((step) => (
+          <li class="rounded-lg border border-slate-200 bg-white px-4 py-3">
+            <code class="text-sm font-medium">{step.file}</code>
+            <p class="mt-1 text-sm text-slate-600">{step.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Layout>
