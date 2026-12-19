@@ -1,0 +1,44 @@
+---
+// Calls the site's own API from the browser. The <script> below is bundled and typed by Astro.
+---
+
+<section data-api-check class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+  <div class="flex items-center justify-between gap-4">
+    <div>
+      <h2 class="font-semibold">Call the API</h2>
+      <p class="mt-1 text-sm text-slate-600">
+        <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">src/pages/api/hello.ts</code> runs on Workers.
+      </p>
+    </div>
+    <button
+      type="button"
+      class="shrink-0 rounded-lg bg-orange-700 px-4 py-2 text-sm font-medium text-white hover:bg-orange-800 disabled:opacity-60"
+    >
+      GET /api/hello
+    </button>
+  </div>
+  <pre
+    hidden
+    aria-live="polite"
+    class="mt-4 overflow-x-auto rounded-lg bg-slate-900 p-4 text-sm text-slate-100"></pre>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll("[data-api-check]")) {
+    const button = root.querySelector("button")!;
+    const result = root.querySelector("pre")!;
+
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      try {
+        const response = await fetch("/api/hello");
+        if (!response.ok) throw new Error(`The API answered ${response.status}`);
+        result.textContent = JSON.stringify(await response.json(), null, 2);
+      } catch (error) {
+        result.textContent = error instanceof Error ? error.message : String(error);
+      }
+      result.hidden = false;
+      button.disabled = false;
+    });
+  }
+</script>

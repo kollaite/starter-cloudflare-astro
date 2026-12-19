@@ -1,6 +1,6 @@
 # Cloudflare + Astro
 
-A website or app on Cloudflare Workers, with Astro, React and Tailwind. Pages are static; API routes run on Workers.
+A website or app on Cloudflare Workers, with Astro and Tailwind. Pages are static; API routes run on Workers.
 
 ## Run it
 
@@ -17,7 +17,7 @@ Open http://localhost:4321. Set `PORT` to use another port.
 
 - `src/pages/index.astro`: the home page. Every file in `src/pages/` is a route.
 - `src/pages/api/hello.ts`: an API route that runs on Workers.
-- `src/components/ApiCheck.tsx`: a React component that calls it.
+- `src/components/ApiCheck.astro`: the component that calls it.
 
 ## Deploy
 

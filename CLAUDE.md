@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-A website or app on Cloudflare Workers, with Astro, React and Tailwind. Pages are static; API routes run on Workers.
+A website or app on Cloudflare Workers, with Astro and Tailwind. Pages are static; API routes run on Workers.
 
 ## Commands
 
@@ -13,7 +13,7 @@ A website or app on Cloudflare Workers, with Astro, React and Tailwind. Pages ar
 
 - `src/pages/`: routes by file path. Pages are prerendered to static files unless they export `prerender = false`.
 - `src/pages/api/`: API routes. Each exports `prerender = false` and functions named `GET`, `POST`, … typed `APIRoute`.
-- `src/components/`: React components. They're interactive only with a `client:` directive, such as `client:load`.
+- `src/components/`: Astro components. For anything interactive, write plain TypeScript in the component's `<script>`; there is no UI framework, so don't add one unless asked.
 - `src/layouts/Layout.astro`: the HTML shell. `src/styles/global.css`: Tailwind 4 (no config file).
 - `cloudflare.config.ts`: the Worker's settings and bindings. This project uses the `cf` CLI, not `wrangler`; there is no `wrangler.toml`.
 - `.cloudflare/`: generated. Never edit or commit it.
